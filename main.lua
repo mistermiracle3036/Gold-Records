@@ -13,7 +13,7 @@ local BugContest = require("src.core.gen2.BugContest")
 local ScriptMenu = require("src.ui.gen2.ScriptMenu")
 
 return function(mod)
-  local VERSION = "0.8.12"
+  local VERSION = "0.8.13"
   local MOD_ID = "gold_records"
   mod.exports.version = VERSION
   -- The manager's decisions (quest clean-up sheet 21), filled beside say();
@@ -616,7 +616,7 @@ return function(mod)
     if not ok then report("GR BATTLE END\n%s", tostring(err)) end
   end)
 
-  mod.events:on("game.ready", function()
+  local function dropBattleLatch()
     for key, def in pairs(BATTLES) do
       defangBattle(key)
       def.classIx, def.memberIx, def.carrierRow, def.originalName = nil, nil, nil, nil
@@ -625,7 +625,13 @@ return function(mod)
       battleWorld.scriptVars[VAR_BATTLETYPE] = previousBattleType
     end
     activeBattle, pendingBattle, battleObject, battleSave, battleWorld = nil, nil, nil, nil, nil
-  end)
+  end
+  mod.events:on("game.ready", dropBattleLatch)
+  -- family: Game2:softReset (engine v0.4.8 core/Game2.lua:385)
+  -- emits no battle.ended and no game.ready, so the save-switch events drop
+  -- the latch and give a borrowed carrier name back.
+  mod.events:on("save.loading", dropBattleLatch)
+  mod.events:on("save.created", dropBattleLatch)
 
   mod.events:on("map.entered", function(ev)
     local key = activeBattle or pendingBattle

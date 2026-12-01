@@ -12,7 +12,7 @@ following [Semantic Versioning](https://semver.org/).
      COMPLETELY EMPTY body. Nothing fails; the notes are just gone. -->
 
 
-## 0.8.12
+## 0.8.13
 
 **Updating from 0.4.3?** The band now gets a full story past the drummer, and
 you are a manager who decides things: who drums (CASEY, MAYLENE or INGO), who
@@ -28,6 +28,13 @@ the show. ROXIE and PIERS have their own commissioned sprites, the show has a
 Band Book, manager cues and a playable encore, and Trainer Journey players
 earn XP, bonds and the BAND MANAGER profession. Artists are credited in game.
 Every character answers on the current engine again.
+
+### Fixed: soft reset during a band battle
+- Resetting the game (A+B+SELECT+START) in the middle of a Gold Records
+  battle no longer leaves that battle half set up. Another trainer you fight
+  after CONTINUE keeps their own name.
+
+## 0.8.12
 
 ### Changed: credits in the Pokedex
 - With UI Theme's DEX+WATCH look, the in-game credits open in the Pokedex.

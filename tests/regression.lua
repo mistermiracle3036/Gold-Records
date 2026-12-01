@@ -285,6 +285,13 @@ check("save switch invalidates dialogue",state.beat==nil)
 mod.game.save=oldSave;emit("game.ready",{})
 sayTo("VIOLET_CITY","GR_ROXIE");done();check("intro completes",state.beat==10)
 local roxie=actor("VIOLET_CITY","GR_ROXIE")
+-- family: a soft reset reloads the save with no battle.ended
+-- and no game.ready; save.loading must drop the latch and the borrowed name.
+engage(roxie,"JANINE")
+emit("save.loading",{raw={}})
+check("1339: soft reset restores the carrier name",janine.name~="ROXIE")
+emit("battle.ended",{result="win",battle={}});check("1339: no stale outcome",state.beat==10)
+emit("game.ready",{});enter("VIOLET_CITY");roxie=actor("VIOLET_CITY","GR_ROXIE")
 local party,battle=engage(roxie,"JANINE")
 check("owned party and name",#party==2 and janine.name=="ROXIE")
 emit("battle.ended",{result="win",battle={}});check("unrelated battle ignored",state.beat==10)
