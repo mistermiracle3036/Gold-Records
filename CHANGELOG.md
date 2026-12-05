@@ -12,7 +12,7 @@ following [Semantic Versioning](https://semver.org/).
      COMPLETELY EMPTY body. Nothing fails; the notes are just gone. -->
 
 
-## 0.8.13
+## 0.8.14
 
 **Updating from 0.4.3?** The band now gets a full story past the drummer, and
 you are a manager who decides things: who drums (CASEY, MAYLENE or INGO), who
@@ -28,6 +28,12 @@ the show. ROXIE and PIERS have their own commissioned sprites, the show has a
 Band Book, manager cues and a playable encore, and Trainer Journey players
 earn XP, bonds and the BAND MANAGER profession. Artists are credited in game.
 Every character answers on the current engine again.
+
+### Changed: credits list
+- In the in-game credits, a prop used by several mods now shows as one row
+  listing those mods, instead of one row per mod.
+
+## 0.8.13
 
 ### Fixed: soft reset during a band battle
 - Resetting the game (A+B+SELECT+START) in the middle of a Gold Records
